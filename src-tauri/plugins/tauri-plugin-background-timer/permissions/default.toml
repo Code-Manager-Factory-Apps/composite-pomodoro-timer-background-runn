@@ -1,0 +1,9 @@
+[default]
+description = "Default permissions for the background-timer plugin"
+permissions = [
+  "allow-sync-schedule",
+  "allow-cancel-schedule",
+  "allow-consume-pending-actions",
+  "allow-get-capabilities",
+  "allow-request-permissions",
+]
