@@ -45,7 +45,7 @@ export function buildScheduledEvents(
   let activeEyeEnd = snapshot.activeEyeBreakEndsAtMs;
   let eyeAnchor = snapshot.eyeBreakAnchorMs;
   let iterations = 0;
-  while (phase !== "complete" && iterations++ < 10_000) {
+  while (iterations++ < 10_000) {
     const phaseEnd = startAt + duration(snapshot, phase);
     if (phase === "focus" && snapshot.config.eyeBreakEnabled && eyeAnchor !== null) {
       let eyeAt = eyeAnchor + snapshot.config.eyeBreakIntervalMs;
