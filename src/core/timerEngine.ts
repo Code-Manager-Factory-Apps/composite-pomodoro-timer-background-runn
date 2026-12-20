@@ -38,7 +38,8 @@ function beginPhase(snapshot: TimerSnapshot, phase: TimerPhase, atMs: number): T
 
 function nextPhase(snapshot: TimerSnapshot): TimerPhase {
   if (snapshot.phase === "focus") {
-    const completed = snapshot.completedFocusSessions + 1;
+    // Callers increment completedFocusSessions before asking for the next phase.
+    const completed = snapshot.completedFocusSessions;
     if (completed % snapshot.config.longBreakEvery === 0) return "longBreak";
     if (completed >= snapshot.config.focusSessions) return "complete";
     return "shortBreak";
@@ -181,7 +182,7 @@ export function reconcile(snapshot: TimerSnapshot, nowMs: number): TimerSnapshot
     const phase = result.phase;
     const phaseStartedAtMs = result.phaseStartedAtMs;
     if (phase === "focus") result = { ...result, completedFocusSessions: result.completedFocusSessions + 1 };
-    result = appendLog(result, { kind: phase as CompletedTimerEvent["kind"], startedAtMs: phaseStartedAtMs, completedAtMs: boundary });
+    result = appendLog(result, { kind: phase as CompletedTimerEvent["kind"], startedAtMs: phaseStartedAtMs ?? boundary, completedAtMs: boundary });
     const followingPhase = nextPhase(result);
     result = bump(beginPhase(result, followingPhase, boundary));
     changed = true;
